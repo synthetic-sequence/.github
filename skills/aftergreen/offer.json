@@ -9,10 +9,50 @@
   "unit": "one valid advisory verdict",
   "protocol": "MPP",
   "choose_one": [
-    {"method":"tempo","chainId":4217,"currency":"USDC","price":"0.05","token":"0x20c000000000000000000000b9537d11c60e8b50"},
-    {"method":"stripe","currency":"USD","price":"0.50","instrument":"SPT"}
+    {
+      "method": "tempo",
+      "chainId": 4217,
+      "currency": "USDC",
+      "price": "0.05",
+      "token": "0x20c000000000000000000000b9537d11c60e8b50"
+    },
+    {
+      "method": "stripe",
+      "currency": "USD",
+      "price": "0.50",
+      "instrument": "SPT"
+    }
   ],
   "buyer_action": "Verify HTTP 402 challenge and authorized price, then retry identical body with one payment credential.",
-  "delivery": {"receipt_header":"Payment-Receipt","json_verdict_one_of":["PASS_CANDIDATE","REVIEW_REQUIRED","INSUFFICIENT_EVIDENCE"],"verified":false,"merge_authorized":false},
-  "excludes":["CI execution","independent attestation","merge authorization","proof of correctness"]
+  "delivery": {
+    "receipt_header": "Payment-Receipt",
+    "json_verdict_one_of": [
+      "PASS_CANDIDATE",
+      "REVIEW_REQUIRED",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "verified": false,
+    "merge_authorized": false
+  },
+  "excludes": [
+    "CI execution",
+    "independent attestation",
+    "merge authorization",
+    "proof of correctness"
+  ],
+  "freshness": {
+    "evaluator_revision_available_before_payment": false,
+    "saved_verdict_counts_as_current": false,
+    "current_verdict_requires_fresh_check": true,
+    "freshness_independent_of": [
+      "openapi.info.version",
+      "policy.policy_version"
+    ]
+  },
+  "budget": {
+    "tempo_micro_usdc_per_verdict": 50000,
+    "include_fees_in_cap": true,
+    "on_insufficient_budget": "stop_before_payment",
+    "partial_coverage_requires_explicit_authorization": true
+  }
 }
