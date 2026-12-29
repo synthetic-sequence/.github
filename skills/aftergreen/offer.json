@@ -41,18 +41,25 @@
     "proof of correctness"
   ],
   "freshness": {
-    "evaluator_revision_available_before_payment": false,
-    "saved_verdict_counts_as_current": false,
-    "current_verdict_requires_fresh_check": true,
-    "freshness_independent_of": [
-      "openapi.info.version",
-      "policy.policy_version"
-    ]
+    "evaluator_revision_available_before_payment": true,
+    "discovery": "https://aftergreen-evidence-verdict.gul-59e.workers.dev/health",
+    "reuse_requires": [
+      "original_receipt",
+      "matching_nonempty_evaluator_revision",
+      "identical_input_and_policy_bytes",
+      "freshness_and_reuse_authorized"
+    ],
+    "unversioned_reusable": false
   },
   "budget": {
     "tempo_micro_usdc_per_verdict": 50000,
     "include_fees_in_cap": true,
     "on_insufficient_budget": "stop_before_payment",
     "partial_coverage_requires_explicit_authorization": true
+  },
+  "optional_single_run_check": {
+    "target": "policy.required_run",
+    "evidence": "case.jobs[].origin",
+    "independent_attestation": false
   }
 }

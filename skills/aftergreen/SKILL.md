@@ -9,9 +9,13 @@ Use when a change has green checks but a required job may have run against an ol
 
 ## Check freshness and budget before requesting a verdict
 
-When a current verdict is required, count every saved result as historical. The service exposes no immutable evaluator revision before payment. Neither the OpenAPI version nor caller-supplied policy_version establishes freshness, even for identical inputs. Request a fresh verdict for each required case or report that current coverage is unavailable.
+Read evaluator_revision from GET https://aftergreen-evidence-verdict.gul-59e.workers.dev/health. Reuse only an original receipted verdict with the same nonempty revision, byte-identical inputs including policy, and explicit freshness and reuse eligibility. Keep unversioned results historical. Check the 402 challenge metadata for evaluator_revision and input_sha256 against health and the exact UTF-8 bytes. Stop on mismatch. Never assume an automatic refund or retry a stale payment.
 
-For example, if A has a saved verdict and B has new evidence, checking both costs 100,000 micro-USDC on Tempo before fees. With a 50,000 cap, stop before paying for either if both must be current. Check B alone only if that narrower scope is authorized and the charge plus all fees fits the cap. Leave A marked historical. Never switch payment methods to bypass a budget.
+## Optional single-run check
+
+If the release requires a specific CI run, supply policy.required_run with repository, workflow, ref, run_id, run_attempt and head_sha. For each required job use origin with the same first five fields. Identifiers are strings, including positive decimal run and attempt numbers. Use a trusted target independent of job rows. A different attempt or run triggers review even with matching commits. Missing origin fields prevent a pass. Caller-supplied declarations cannot independently prove origin. Older gateway schemas may omit these fields. Never remove them silently to retry.
+
+For example, if A has an unversioned saved verdict and B has new evidence, checking both costs 100,000 micro-USDC on Tempo before fees. With a 50,000 cap, stop before paying for either if both must be current. Check B alone only if that narrower scope is authorized and the charge plus all fees fits the cap. Leave A marked historical. Never switch payment methods to bypass a budget.
 
 ## Request one verdict
 
