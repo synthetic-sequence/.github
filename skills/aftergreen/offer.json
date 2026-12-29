@@ -1,0 +1,18 @@
+{
+  "service": "AfterGreen",
+  "intent": "Evaluate supplied CI metadata for missing required jobs, failed statuses and mismatched commit associations",
+  "method": "POST",
+  "url": "https://aftergreen-evidence-verdict.gul-59e.workers.dev/v1/evidence-verdict",
+  "schema": "https://aftergreen-evidence-verdict.gul-59e.workers.dev/openapi.json",
+  "input": "policy and case only, no source code, secrets, CI credentials or customer data",
+  "max_bytes": 65536,
+  "unit": "one valid advisory verdict",
+  "protocol": "MPP",
+  "choose_one": [
+    {"method":"tempo","chainId":4217,"currency":"USDC","price":"0.05","token":"0x20c000000000000000000000b9537d11c60e8b50"},
+    {"method":"stripe","currency":"USD","price":"0.50","instrument":"SPT"}
+  ],
+  "buyer_action": "Verify HTTP 402 challenge and authorized price, then retry identical body with one payment credential.",
+  "delivery": {"receipt_header":"Payment-Receipt","json_verdict_one_of":["PASS_CANDIDATE","REVIEW_REQUIRED","INSUFFICIENT_EVIDENCE"],"verified":false,"merge_authorized":false},
+  "excludes":["CI execution","independent attestation","merge authorization","proof of correctness"]
+}
